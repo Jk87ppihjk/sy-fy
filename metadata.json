@@ -1,0 +1,5 @@
+{
+  "name": "Beatmarket",
+  "description": "A marketplace for buying and selling musical beats, featuring user authentication, beat management, and a simulated cart/checkout.",
+  "requestFramePermissions": []
+}

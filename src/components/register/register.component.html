@@ -1,0 +1,69 @@
+
+<div class="flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full space-y-8 bg-gray-800 p-10 rounded-lg shadow-xl">
+    <div>
+      <h2 class="mt-6 text-center text-3xl font-extrabold text-white">
+        Create a new account
+      </h2>
+    </div>
+    <form class="mt-8 space-y-6" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="rounded-md shadow-sm -space-y-px">
+        <div>
+          <label for="reg-username" class="sr-only">Username</label>
+          <input id="reg-username" name="username" type="text" autocomplete="username" required
+                 formControlName="username"
+                 class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-700 placeholder-gray-500 text-white bg-gray-700 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+                 placeholder="Username">
+        </div>
+        <div class="mt-2">
+          <label for="reg-email" class="sr-only">Email address</label>
+          <input id="reg-email" name="email" type="email" autocomplete="email" required
+                 formControlName="email"
+                 class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-700 placeholder-gray-500 text-white bg-gray-700 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+                 placeholder="Email address">
+        </div>
+        <div class="mt-2">
+          <label for="reg-password" class="sr-only">Password</label>
+          <input id="reg-password" name="password" type="password" autocomplete="new-password" required
+                 formControlName="password"
+                 class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-700 placeholder-gray-500 text-white bg-gray-700 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+                 placeholder="Password">
+        </div>
+        <div class="mt-2">
+          <label for="role" class="sr-only">Role</label>
+          <select id="role" name="role" formControlName="role"
+                  class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-700 text-white bg-gray-700 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm">
+            <option value="buyer">Buyer</option>
+            <option value="seller">Seller</option>
+          </select>
+        </div>
+      </div>
+
+      @if (errorMessage()) {
+        <div class="bg-red-500 text-white p-3 rounded-md text-sm text-center">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <div>
+        <button type="submit"
+                [disabled]="registerForm.invalid || loading()"
+                class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors"
+        >
+          @if (loading()) {
+            <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+              <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </span>
+          }
+          Register
+        </button>
+      </div>
+    </form>
+    <div class="text-center text-sm">
+      <p class="text-gray-400">Already have an account? <a routerLink="/login" class="font-medium text-indigo-400 hover:text-indigo-300">Sign in</a></p>
+    </div>
+  </div>
+</div>

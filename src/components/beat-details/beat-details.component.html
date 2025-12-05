@@ -1,0 +1,58 @@
+
+<div class="p-6">
+  @if (loading()) {
+    <div class="text-center text-indigo-400 text-lg">Loading beat details...</div>
+  } @else if (errorMessage()) {
+    <div class="bg-red-500 text-white p-4 rounded-md text-center">{{ errorMessage() }}</div>
+  } @else if (beat()) {
+    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden md:flex md:max-w-4xl mx-auto">
+      <div class="md:flex-shrink-0">
+        <NgOptimizedImage [src]="beat()!.imageUrl" [width]="600" [height]="450" alt="Beat Cover"
+                         class="h-64 w-full object-cover md:w-64 md:h-full"></NgOptimizedImage>
+      </div>
+      <div class="p-8 flex flex-col justify-between flex-grow">
+        <div>
+          <h1 class="text-4xl font-extrabold text-white mb-2">{{ beat()!.title }}</h1>
+          <p class="text-xl text-gray-400 mb-4">By <span class="text-indigo-400">{{ beat()!.artist }}</span></p>
+          <p class="text-gray-300 text-base leading-relaxed mb-4">{{ beat()!.description }}</p>
+          <div class="flex items-center space-x-4 text-gray-400 mb-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-700 text-indigo-300">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M9.243 3.03a1 1 0 01.727 1.052l-.47 4.577a1 1 0 00.203.755l.775.774a2 2 0 01.55 1.761l-.66 2.476a1 1 0 101.94 1.107l.66-2.476a2 2 0 01-.55-1.761l-.775-.774a1 1 0 00-.203-.755l.47-4.577a1 1 0 011.052-.727l4.577-.47a1 1 0 00.755-.203l.774-.775a2 2 0 011.761-.55l2.476.66a1 1 0 101.107-1.94l-2.476-.66a2 2 0 01-1.761-.55l-.774-.775a1 1 0 00-.755-.203l-4.577-.47a1 1 0 01-1.052.727zM5 12a2 2 0 11-4 0 2 2 0 014 0z" clip-rule="evenodd" />
+              </svg>
+              {{ beat()!.genre }}
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <div class="flex items-center justify-between mb-4">
+            <p class="text-4xl font-extrabold text-indigo-400">${{ beat()!.price | number:'1.2-2' }}</p>
+            <button (click)="togglePlay()"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-full shadow-lg transition-colors"
+                    [class.bg-red-600]="isPlaying()" [class.hover:bg-red-700]="isPlaying()"
+                    aria-label="Play/Pause Beat">
+              @if (isPlaying()) {
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              } @else {
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              }
+            </button>
+          </div>
+          <button (click)="addToCart()"
+                  class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-4 rounded-lg text-lg font-semibold transition-colors flex items-center justify-center space-x-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.5 14 6.333 14H15a1 1 0 000-2H6.333a.25.25 0 01-.25-.25 1.25 1.25 0 00-.002-.625l.84-4.204a1.25 1.25 0 011.248-1.054H17a1 1 0 00.958-.684l3-9A1 1 0 0019 1H3zM6 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM12.75 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+            </svg>
+            <span>Add to Cart</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

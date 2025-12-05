@@ -1,0 +1,32 @@
+
+<header class="bg-gray-800 text-gray-100 p-4 shadow-lg sticky top-0 z-50">
+  <nav class="container mx-auto flex justify-between items-center">
+    <a routerLink="/" class="text-2xl font-bold text-indigo-400 hover:text-indigo-300 transition-colors">Beatmarket</a>
+
+    <div class="flex items-center space-x-6">
+      <a routerLink="/" class="hover:text-indigo-300 transition-colors">Marketplace</a>
+
+      @if (isAuthenticated()) {
+        @if (isSeller()) {
+          <a routerLink="/upload" class="hover:text-indigo-300 transition-colors">Upload Beat</a>
+        }
+        <a routerLink="/cart" class="relative hover:text-indigo-300 transition-colors">
+          Cart
+          @if (cartService.cartItems().length > 0) {
+            <span class="absolute -top-2 -right-3 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+              {{ cartService.cartItems().length }}
+            </span>
+          }
+        </a>
+        <button (click)="logout()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md transition-colors">
+          Logout ({{ authService.currentUser()?.username }})
+        </button>
+      } @else {
+        <a routerLink="/login" class="hover:text-indigo-300 transition-colors">Login</a>
+        <a routerLink="/register" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md transition-colors">
+          Register
+        </a>
+      }
+    </div>
+  </nav>
+</header>
